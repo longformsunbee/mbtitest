@@ -184,6 +184,61 @@ const answerButtons = document.querySelectorAll('.answer-btn');
 const showResultBtn = document.getElementById('show-result-btn');
 const restartBtn = document.getElementById('restart-btn');
 
+const giftBox = document.getElementById('gift-box');
+const confettiContainer = document.getElementById('confetti-container');
+
+// 선물상자 클릭 이벤트
+giftBox.addEventListener('click', () => {
+    if (!giftBox.classList.contains('opened')) {
+        giftBox.classList.add('opening');
+        
+        setTimeout(() => {
+            giftBox.classList.remove('opening');
+            giftBox.classList.add('opened');
+            createConfetti();
+        }, 500);
+    }
+});
+
+// 폭죽 효과 생성
+function createConfetti() {
+    const colors = ['#ff6b6b', '#4ecdc4', '#45b7d1', '#ffa07a', '#98d8c8', '#f7b731', '#5f27cd', '#00d2d3', '#ff9ff3', '#feca57'];
+    const confettiCount = 50;
+    
+    for (let i = 0; i < confettiCount; i++) {
+        const confetti = document.createElement('div');
+        confetti.className = 'confetti';
+        
+        const color = colors[Math.floor(Math.random() * colors.length)];
+        const tx = (Math.random() - 0.5) * 300;
+        const ty = -150 - Math.random() * 100;
+        const rotate = Math.random() * 720;
+        
+        confetti.style.background = color;
+        confetti.style.setProperty('--tx', tx + 'px');
+        confetti.style.setProperty('--ty', ty + 'px');
+        confetti.style.setProperty('--rotate', rotate + 'deg');
+        confetti.style.animationDelay = Math.random() * 0.2 + 's';
+        
+        // 랜덤 모양
+        const shapes = ['circle', 'square', 'triangle'];
+        const shape = shapes[Math.floor(Math.random() * shapes.length)];
+        
+        if (shape === 'circle') {
+            confetti.style.borderRadius = '50%';
+        } else if (shape === 'triangle') {
+            confetti.style.clipPath = 'polygon(50% 0%, 0% 100%, 100% 100%)';
+        }
+        
+        confettiContainer.appendChild(confetti);
+        
+        // 애니메이션 후 제거
+        setTimeout(() => {
+            confetti.remove();
+        }, 1500);
+    }
+}
+
 const resultMbti = document.getElementById('result-mbti');
 const resultTitle = document.getElementById('result-title');
 const resultDescription = document.getElementById('result-description');
