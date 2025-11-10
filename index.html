@@ -4,55 +4,69 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>MBTI 성격 유형 테스트</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@900&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="styles.css">
 </head>
 <body>
     <!-- 히어로 섹션 -->
     <section id="hero-section" class="section active">
-        <div class="container">
-            <div class="gift-container">
-                <div class="gift-box" id="gift-box">
-                    <div class="gift-lid">
-                        <div class="gift-bow"></div>
+        <div class="outer-container">
+            <h1 class="main-title">MBTI TEST</h1>
+            <div class="container">
+                <div class="gift-container">
+                    <div class="gift-box" id="gift-box">
+                        <div class="gift-lid">
+                            <div class="gift-bow"></div>
+                        </div>
+                        <div class="gift-base"></div>
                     </div>
-                    <div class="gift-base"></div>
+                    <div class="confetti-container" id="confetti-container"></div>
                 </div>
-                <div class="confetti-container" id="confetti-container"></div>
+                <h1 class="hero-title">당신의 MBTI는 무엇일까요?</h1>
+                <button id="start-btn" class="btn-primary">시작</button>
             </div>
-            <h1 class="hero-title">당신의 MBTI는 무엇일까요?</h1>
-            <button id="start-btn" class="btn-primary">시작</button>
         </div>
     </section>
 
     <!-- 질문 섹션 -->
     <section id="question-section" class="section">
-        <div class="container">
-            <div class="progress-bar">
-                <div id="progress" class="progress-fill"></div>
-            </div>
-            <div class="question-number">질문 <span id="current-question">1</span> / 20</div>
-            <h2 id="question-text" class="question-text"></h2>
-            <div class="answer-buttons">
-                <button class="answer-btn" data-value="1">매우 아니다</button>
-                <button class="answer-btn" data-value="2">아니다</button>
-                <button class="answer-btn" data-value="3">보통이다</button>
-                <button class="answer-btn" data-value="4">그렇다</button>
-                <button class="answer-btn" data-value="5">매우 그렇다</button>
+        <div class="outer-container">
+            <h1 class="main-title">MBTI TEST</h1>
+            <div class="container">
+                <div class="progress-bar">
+                    <div id="progress" class="progress-fill"></div>
+                </div>
+                <div class="question-number">질문 <span id="current-question">1</span> / 20</div>
+                <h2 id="question-text" class="question-text"></h2>
+                <div class="answer-buttons">
+                    <button class="answer-btn" data-value="1">매우 아니다</button>
+                    <button class="answer-btn" data-value="2">아니다</button>
+                    <button class="answer-btn" data-value="3">보통이다</button>
+                    <button class="answer-btn" data-value="4">그렇다</button>
+                    <button class="answer-btn" data-value="5">매우 그렇다</button>
+                </div>
             </div>
         </div>
     </section>
 
     <!-- 결과 확인 섹션 -->
     <section id="result-ready-section" class="section">
-        <div class="container">
-            <h2>모든 질문에 답변하셨습니다!</h2>
-            <button id="show-result-btn" class="btn-primary">바로 결과확인하기</button>
+        <div class="outer-container">
+            <h1 class="main-title">MBTI TEST</h1>
+            <div class="container">
+                <h2>모든 질문에 답변하셨습니다!</h2>
+                <button id="show-result-btn" class="btn-primary">바로 결과확인하기</button>
+            </div>
         </div>
     </section>
 
     <!-- 결과 섹션 -->
     <section id="result-section" class="section">
-        <div class="container">
+        <div class="outer-container">
+            <h1 class="main-title">MBTI TEST</h1>
+            <div class="container">
             <h1 class="result-mbti" id="result-mbti"></h1>
             <h2 class="result-title" id="result-title"></h2>
             <p class="result-description" id="result-description"></p>
@@ -86,6 +100,7 @@
             </div>
 
             <button id="restart-btn" class="btn-outline">다시 테스트하기</button>
+            </div>
         </div>
     </section>
 
