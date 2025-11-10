@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MBTI 성격 유형 테스트</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- 히어로 섹션 -->
+    <section id="hero-section" class="section active">
+        <div class="container">
+            <h1 class="hero-title">당신의 MBTI는 무엇일까요?</h1>
+            <button id="start-btn" class="btn-primary">시작</button>
+        </div>
+    </section>
+
+    <!-- 질문 섹션 -->
+    <section id="question-section" class="section">
+        <div class="container">
+            <div class="progress-bar">
+                <div id="progress" class="progress-fill"></div>
+            </div>
+            <div class="question-number">질문 <span id="current-question">1</span> / 20</div>
+            <h2 id="question-text" class="question-text"></h2>
+            <div class="answer-buttons">
+                <button class="answer-btn" data-value="1">매우 아니다</button>
+                <button class="answer-btn" data-value="2">아니다</button>
+                <button class="answer-btn" data-value="3">보통이다</button>
+                <button class="answer-btn" data-value="4">그렇다</button>
+                <button class="answer-btn" data-value="5">매우 그렇다</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- 결과 확인 섹션 -->
+    <section id="result-ready-section" class="section">
+        <div class="container">
+            <h2>모든 질문에 답변하셨습니다!</h2>
+            <button id="show-result-btn" class="btn-primary">바로 결과확인하기</button>
+        </div>
+    </section>
+
+    <!-- 결과 섹션 -->
+    <section id="result-section" class="section">
+        <div class="container">
+            <h1 class="result-mbti" id="result-mbti"></h1>
+            <h2 class="result-title" id="result-title"></h2>
+            <p class="result-description" id="result-description"></p>
+            
+            <div class="famous-people">
+                <h3>같은 MBTI를 가진 유명인</h3>
+                <ul id="famous-list"></ul>
+            </div>
+
+            <div class="gender-buttons">
+                <button id="male-traits-btn" class="btn-secondary">남자 특징 보기</button>
+                <button id="female-traits-btn" class="btn-secondary">여자 특징 보기</button>
+            </div>
+
+            <div id="gender-traits" class="gender-traits"></div>
+
+            <div class="compatibility-section">
+                <h3>MBTI로 보는 궁합</h3>
+                <div class="compatibility-inputs">
+                    <div class="input-group">
+                        <label for="male-mbti">남자 MBTI</label>
+                        <select id="male-mbti" class="mbti-select"></select>
+                    </div>
+                    <div class="input-group">
+                        <label for="female-mbti">여자 MBTI</label>
+                        <select id="female-mbti" class="mbti-select"></select>
+                    </div>
+                </div>
+                <button id="check-compatibility-btn" class="btn-primary">MBTI로 보는 궁합 시작하기</button>
+                <div id="compatibility-result" class="compatibility-result"></div>
+            </div>
+
+            <button id="restart-btn" class="btn-outline">다시 테스트하기</button>
+        </div>
+    </section>
+
+    <script src="script.js"></script>
+</body>
+</html>
+
